@@ -1,127 +1,187 @@
 import "./Modules.css";
 import { motion } from "framer-motion";
 import {
-  FaRobot,
-  FaBookOpen,
-  FaClipboardList,
-  FaChartLine,
-  FaGraduationCap,
-  FaBrain
-} from "react-icons/fa";
+  GraduationCap,
+  ClipboardCheck,
+  CalendarDays,
+  Briefcase,
+  MessageSquareText,
+  LineChart,
+  ArrowUpRight,
+  Sparkles,
+} from "lucide-react";
+
+const modules = [
+  {
+    icon: GraduationCap,
+    number: "01",
+    title: "Smart Learning",
+    description:
+      "Learn complex academic concepts through simple explanations, examples and interactive AI assistance.",
+    features: ["Concept Explanation", "AI Notes", "Document Analysis"],
+  },
+  {
+    icon: ClipboardCheck,
+    number: "02",
+    title: "Exam Preparation",
+    description:
+      "Prepare for examinations with personalized revision, important questions, quizzes and practice tests.",
+    features: ["Mock Tests", "Important Questions", "Revision"],
+  },
+  {
+    icon: CalendarDays,
+    number: "03",
+    title: "Study Planner",
+    description:
+      "Build a personalized study routine that adapts to your subjects, deadlines and learning goals.",
+    features: ["Daily Schedule", "Goal Tracking", "Smart Reminders"],
+  },
+  {
+    icon: Briefcase,
+    number: "04",
+    title: "Placement Preparation",
+    description:
+      "Get ready for your career with aptitude practice, interview preparation and resume improvement.",
+    features: ["Aptitude", "Mock Interview", "Resume Guidance"],
+  },
+  {
+    icon: MessageSquareText,
+    number: "05",
+    title: "AI Companion",
+    description:
+      "Interact with your AI student companion through natural conversations for instant academic support.",
+    features: ["AI Chat", "Voice Interaction", "24×7 Support"],
+  },
+  {
+    icon: LineChart,
+    number: "06",
+    title: "Progress Tracking",
+    description:
+      "Understand your learning journey through progress insights, performance reports and personalized feedback.",
+    features: ["Performance", "Focus Report", "Growth Insights"],
+  },
+];
 
 function Modules() {
-
-  const modules = [
-
-    {
-      icon:<FaRobot/>,
-      title:"AI Chatbot",
-      text:"Ask any academic question and receive instant AI explanations."
-    },
-
-    {
-      icon:<FaBookOpen/>,
-      title:"Smart Notes",
-      text:"Generate summarized notes from any study material."
-    },
-
-    {
-      icon:<FaClipboardList/>,
-      title:"Exam Preparation",
-      text:"Practice MCQs, quizzes and important questions."
-    },
-
-    {
-      icon:<FaChartLine/>,
-      title:"Progress Tracking",
-      text:"Monitor your performance with detailed analytics."
-    },
-
-    {
-      icon:<FaGraduationCap/>,
-      title:"Placement Training",
-      text:"Interview preparation and aptitude practice."
-    },
-
-    {
-      icon:<FaBrain/>,
-      title:"AI Study Planner",
-      text:"Generate personalized study schedules automatically."
-    }
-
-  ];
-
   return (
-
     <section className="modules">
 
-      <motion.h2
+      <div className="modules-container">
 
-      initial={{opacity:0,y:40}}
+        {/* Header */}
+        <motion.div
+          className="modules-header"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
 
-      whileInView={{opacity:1,y:0}}
+          <div className="modules-badge">
+            <Sparkles size={16} />
+            <span>One Platform. Multiple Possibilities.</span>
+          </div>
 
-      transition={{duration:.8}}
+          <h2>
+            Explore Your
+            <span> Learning Modules</span>
+          </h2>
 
-      >
+          <p>
+            From academics to career preparation, EduNova AI gives you
+            intelligent tools designed for every stage of your student journey.
+          </p>
 
-      AI Modules
+        </motion.div>
 
-      </motion.h2>
 
-      <p className="module-subtitle">
+        {/* Modules Grid */}
+        <div className="modules-grid">
 
-      Everything a student needs in one intelligent platform.
+          {modules.map((module, index) => {
 
-      </p>
+            const Icon = module.icon;
 
-      <div className="module-grid">
+            return (
+              <motion.div
+                className="module-card"
+                key={module.number}
+                initial={{
+                  opacity: 0,
+                  y: 35,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                  margin: "-50px",
+                }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.08,
+                }}
+                whileHover={{
+                  y: -7,
+                }}
+              >
 
-      {
+                {/* Top */}
+                <div className="module-top">
 
-      modules.map((item,index)=>(
+                  <div className="module-icon">
+                    <Icon size={24} />
+                  </div>
 
-      <motion.div
+                  <span className="module-number">
+                    {module.number}
+                  </span>
 
-      className="module-card"
+                </div>
 
-      key={index}
 
-      initial={{opacity:0,y:50}}
+                {/* Content */}
+                <div className="module-content">
 
-      whileInView={{opacity:1,y:0}}
+                  <h3>
+                    {module.title}
+                  </h3>
 
-      transition={{delay:index*.1}}
+                  <p>
+                    {module.description}
+                  </p>
 
-      whileHover={{
-      y:-15,
-      scale:1.05
-      }}
+                </div>
 
-      >
 
-      <div className="module-icon">
+                {/* Features */}
+                <div className="module-features">
 
-      {item.icon}
+                  {module.features.map((feature) => (
+                    <span key={feature}>
+                      ✓ {feature}
+                    </span>
+                  ))}
 
-      </div>
+                </div>
 
-      <h3>{item.title}</h3>
 
-      <p>{item.text}</p>
+                {/* Arrow */}
+                <div className="module-arrow">
+                  <ArrowUpRight size={18} />
+                </div>
 
-      </motion.div>
+              </motion.div>
+            );
+          })}
 
-      ))
-
-      }
+        </div>
 
       </div>
 
     </section>
-
   );
-
 }
 
 export default Modules;

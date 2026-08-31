@@ -1,91 +1,212 @@
 import "./Features.css";
-import { FaRobot, FaBookOpen, FaChartLine, FaBrain } from "react-icons/fa";
 import { motion } from "framer-motion";
+import {
+  Brain,
+  CalendarCheck,
+  FileText,
+  BriefcaseBusiness,
+  MessageCircle,
+  Eye,
+  ArrowUpRight,
+  Sparkles,
+} from "lucide-react";
+
+const features = [
+  {
+    icon: Brain,
+    title: "AI Learning Assistant",
+    description:
+      "Understand difficult concepts with simple, personalized AI explanations whenever you need help.",
+    tag: "Smart Learning",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Smart Study Planner",
+    description:
+      "Create personalized study schedules based on your subjects, goals, exams and available time.",
+    tag: "Plan Better",
+  },
+  {
+    icon: FileText,
+    title: "AI Exam Preparation",
+    description:
+      "Prepare smarter with notes, important questions, practice tests and AI-powered revision support.",
+    tag: "Exam Ready",
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Placement Preparation",
+    description:
+      "Improve your placement readiness with aptitude practice, interview preparation and resume guidance.",
+    tag: "Career Growth",
+  },
+  {
+    icon: MessageCircle,
+    title: "AI Voice & Chat",
+    description:
+      "Talk to EduNova naturally through AI chat and voice interaction for a more engaging learning experience.",
+    tag: "AI Companion",
+  },
+  {
+    icon: Eye,
+    title: "Focus Monitoring",
+    description:
+      "Monitor learning engagement and focus levels to build better study habits and improve productivity.",
+    tag: "Stay Focused",
+  },
+];
 
 function Features() {
-
-  const features = [
-    {
-      icon: <FaRobot />,
-      title: "AI Chat Assistant",
-      desc: "Ask doubts anytime and get instant AI-powered answers."
-    },
-    {
-      icon: <FaBookOpen />,
-      title: "Smart Study Planner",
-      desc: "Automatically create personalized study schedules."
-    },
-    {
-      icon: <FaChartLine />,
-      title: "Progress Tracking",
-      desc: "Visual dashboards to monitor your learning journey."
-    },
-    {
-      icon: <FaBrain />,
-      title: "Exam Preparation",
-      desc: "AI-generated quizzes, notes and revision plans."
-    }
-  ];
-
   return (
+    <section className="features" id="features">
 
-    <section className="features">
+      <div className="features-container">
 
-      <div className="section-title">
+        {/* ================= HEADER ================= */}
 
-        <h2>Powerful AI Features</h2>
+        <motion.div
+          className="features-header"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
 
-        <p>
-          Everything you need to study smarter with EduNova AI.
-        </p>
+          <div className="features-badge">
+            <Sparkles size={16} />
+            <span>Powerful AI Features</span>
+          </div>
 
-      </div>
+          <h2>
+            Everything You Need
+            <br />
+            <span>To Learn & Grow</span>
+          </h2>
 
-      <div className="feature-grid">
+          <p>
+            EduNova AI brings learning, exam preparation, productivity
+            and career development together in one intelligent platform.
+          </p>
 
-        {features.map((item, index) => (
+        </motion.div>
 
-          <motion.div
 
-            className="feature-card"
+        {/* ================= FEATURE GRID ================= */}
 
-            key={index}
+        <div className="features-grid">
 
-            initial={{ opacity: 0, y: 50 }}
+          {features.map((feature, index) => {
 
-            whileInView={{ opacity: 1, y: 0 }}
+            const Icon = feature.icon;
 
-            transition={{ duration: .7, delay: index * .2 }}
+            return (
+              <motion.div
+                className="feature-card"
+                key={feature.title}
+                initial={{
+                  opacity: 0,
+                  y: 35,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                  margin: "-60px",
+                }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.08,
+                }}
+                whileHover={{
+                  y: -8,
+                }}
+              >
 
-            viewport={{ once: true }}
+                {/* Number */}
 
-            whileHover={{
-              scale: 1.05,
-              y: -12
-            }}
+                <div className="feature-number">
+                  0{index + 1}
+                </div>
 
-          >
 
-            <div className="feature-icon">
+                {/* Icon */}
 
-              {item.icon}
+                <div className="feature-icon">
 
-            </div>
+                  <Icon size={25} />
 
-            <h3>{item.title}</h3>
+                </div>
 
-            <p>{item.desc}</p>
 
-          </motion.div>
+                {/* Content */}
 
-        ))}
+                <div className="feature-content">
+
+                  <span className="feature-tag">
+                    {feature.tag}
+                  </span>
+
+                  <h3>
+                    {feature.title}
+                  </h3>
+
+                  <p>
+                    {feature.description}
+                  </p>
+
+                </div>
+
+
+                {/* Arrow */}
+
+                <div className="feature-arrow">
+
+                  <ArrowUpRight size={20} />
+
+                </div>
+
+              </motion.div>
+            );
+          })}
+
+        </div>
+
+
+        {/* ================= BOTTOM CTA ================= */}
+
+        <motion.div
+          className="features-bottom"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+
+          <div>
+
+            <strong>
+              One AI. Many possibilities.
+            </strong>
+
+            <span>
+              Your complete intelligent student companion.
+            </span>
+
+          </div>
+
+          <a href="#how-it-works">
+            See How It Works
+            <ArrowUpRight size={17} />
+          </a>
+
+        </motion.div>
 
       </div>
 
     </section>
-
   );
-
 }
 
 export default Features;

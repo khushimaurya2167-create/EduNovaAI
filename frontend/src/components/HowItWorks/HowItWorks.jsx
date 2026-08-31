@@ -1,111 +1,244 @@
 import "./HowItWorks.css";
 import { motion } from "framer-motion";
-import { FaUserGraduate, FaRobot, FaBookOpen, FaChartLine } from "react-icons/fa";
+import {
+  UserPlus,
+  Upload,
+  BrainCircuit,
+  GraduationCap,
+  BarChart3,
+  ArrowDown,
+  CheckCircle2,
+  Sparkles,
+} from "lucide-react";
+
+const steps = [
+  {
+    number: "01",
+    icon: UserPlus,
+    title: "Create Your Profile",
+    description:
+      "Tell EduNova about your course, subjects, goals and learning preferences.",
+    points: [
+      "Student profile",
+      "Academic goals",
+      "Learning preferences",
+    ],
+  },
+  {
+    number: "02",
+    icon: Upload,
+    title: "Add Your Study Material",
+    description:
+      "Upload your notes, PDFs, PPTs or other academic documents for AI-powered analysis.",
+    points: [
+      "PDF & PPT support",
+      "Document analysis",
+      "Study material organization",
+    ],
+  },
+  {
+    number: "03",
+    icon: BrainCircuit,
+    title: "AI Understands Your Needs",
+    description:
+      "EduNova analyzes your learning requirements and creates intelligent recommendations.",
+    points: [
+      "AI analysis",
+      "Personalized recommendations",
+      "Smart insights",
+    ],
+  },
+  {
+    number: "04",
+    icon: GraduationCap,
+    title: "Learn & Prepare",
+    description:
+      "Study with AI explanations, personalized plans, quizzes, exam preparation and placement support.",
+    points: [
+      "AI explanations",
+      "Exam preparation",
+      "Placement practice",
+    ],
+  },
+  {
+    number: "05",
+    icon: BarChart3,
+    title: "Track Your Progress",
+    description:
+      "Monitor your performance, study consistency and improvement through meaningful insights.",
+    points: [
+      "Performance tracking",
+      "Focus insights",
+      "Growth reports",
+    ],
+  },
+];
 
 function HowItWorks() {
-
-  const steps = [
-
-    {
-      icon: <FaUserGraduate />,
-      title: "Create Account",
-      text: "Register and personalize your learning experience."
-    },
-
-    {
-      icon: <FaRobot />,
-      title: "Ask EduNova AI",
-      text: "Chat with AI and instantly solve doubts."
-    },
-
-    {
-      icon: <FaBookOpen />,
-      title: "Study Smart",
-      text: "Receive notes, quizzes and personalized plans."
-    },
-
-    {
-      icon: <FaChartLine />,
-      title: "Track Progress",
-      text: "Analyze improvement using AI dashboards."
-    }
-
-  ];
-
   return (
+    <section className="how-it-works" id="how-it-works">
 
-    <section className="works">
+      <div className="how-container">
 
-      <motion.h2
+        {/* ================= HEADER ================= */}
 
-        initial={{opacity:0,y:40}}
-        whileInView={{opacity:1,y:0}}
-        transition={{duration:.8}}
-        viewport={{once:true}}
+        <motion.div
+          className="how-header"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
 
-      >
-        How EduNova AI Works
-      </motion.h2>
+          <div className="how-badge">
+            <Sparkles size={16} />
+            <span>Simple. Intelligent. Personalized.</span>
+          </div>
 
-      <motion.p
+          <h2>
+            How <span>EduNova AI</span> Works
+          </h2>
 
-        className="subtitle"
+          <p>
+            From understanding your learning needs to tracking your growth,
+            EduNova guides you through a smarter student journey.
+          </p>
 
-        initial={{opacity:0}}
-        whileInView={{opacity:1}}
-        transition={{delay:.3}}
+        </motion.div>
 
-      >
 
-        Learning becomes smarter in just four simple steps.
+        {/* ================= STEPS ================= */}
 
-      </motion.p>
+        <div className="steps-wrapper">
 
-      <div className="timeline">
+          {steps.map((step, index) => {
 
-        {steps.map((step,index)=>(
+            const Icon = step.icon;
 
-          <motion.div
+            return (
+              <div className="step-row" key={step.number}>
 
-            className="step"
+                {/* Timeline */}
 
-            key={index}
+                <div className="timeline">
 
-            initial={{opacity:0,y:60}}
+                  <motion.div
+                    className="timeline-number"
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.4,
+                      delay: index * 0.1,
+                    }}
+                  >
+                    {step.number}
+                  </motion.div>
 
-            whileInView={{opacity:1,y:0}}
+                  {index !== steps.length - 1 && (
+                    <div className="timeline-line" />
+                  )}
 
-            transition={{delay:index*.2}}
+                </div>
 
-            viewport={{once:true}}
 
-            whileHover={{
-              y:-10,
-              scale:1.04
-            }}
+                {/* Card */}
 
-          >
+                <motion.div
+                  className="step-card"
+                  initial={{
+                    opacity: 0,
+                    x: index % 2 === 0 ? 40 : -40,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                    margin: "-70px",
+                  }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.08,
+                  }}
+                  whileHover={{
+                    y: -5,
+                  }}
+                >
 
-            <div className="circle">
+                  <div className="step-icon">
+                    <Icon size={25} />
+                  </div>
 
-              {step.icon}
 
-            </div>
+                  <div className="step-content">
 
-            <h3>{step.title}</h3>
+                    <span className="step-label">
+                      STEP {step.number}
+                    </span>
 
-            <p>{step.text}</p>
+                    <h3>
+                      {step.title}
+                    </h3>
 
-          </motion.div>
+                    <p>
+                      {step.description}
+                    </p>
 
-        ))}
+
+                    <div className="step-points">
+
+                      {step.points.map((point) => (
+                        <span key={point}>
+                          <CheckCircle2 size={14} />
+                          {point}
+                        </span>
+                      ))}
+
+                    </div>
+
+                  </div>
+
+                </motion.div>
+
+              </div>
+            );
+          })}
+
+        </div>
+
+
+        {/* ================= BOTTOM MESSAGE ================= */}
+
+        <motion.div
+          className="how-bottom"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+
+          <div className="how-bottom-icon">
+            <BrainCircuit size={24} />
+          </div>
+
+          <div>
+            <strong>
+              Your learning journey becomes smarter every day.
+            </strong>
+
+            <p>
+              EduNova continuously helps you learn, prepare and improve.
+            </p>
+          </div>
+
+        </motion.div>
 
       </div>
 
     </section>
-
   );
-
 }
 
 export default HowItWorks;

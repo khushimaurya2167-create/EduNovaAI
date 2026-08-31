@@ -1,127 +1,182 @@
 import "./Testimonials.css";
 import { motion } from "framer-motion";
-import { FaStar } from "react-icons/fa";
+import {
+  Star,
+  Quote,
+  GraduationCap,
+  Sparkles,
+} from "lucide-react";
+
+const testimonials = [
+  {
+    name: "Aarav Patel",
+    role: "Diploma IT Student",
+    initials: "AP",
+    review:
+      "EduNova AI makes difficult technical concepts much easier to understand. The simple explanations and study planning are really useful.",
+  },
+  {
+    name: "Riya Shah",
+    role: "Computer Engineering Student",
+    initials: "RS",
+    review:
+      "I love the idea of having one platform for exam preparation, study planning and placement preparation. It saves a lot of time.",
+  },
+  {
+    name: "Karan Mehta",
+    role: "B.Tech Student",
+    initials: "KM",
+    review:
+      "The AI assistant feels like a personal study partner. It can help students whenever they get stuck while studying.",
+  },
+];
 
 function Testimonials() {
-
-  const students = [
-
-    {
-      name: "Khushi Maurya",
-      course: "Diploma IT",
-      review:
-        "EduNova AI made exam preparation much easier. The AI explanations are simple and very useful.",
-      image: "https://i.pravatar.cc/150?img=32"
-    },
-
-    {
-      name: "Riya Sharma",
-      course: "Computer Engineering",
-      review:
-        "The Study Planner keeps me organized every day. I love the clean interface.",
-      image: "https://i.pravatar.cc/150?img=47"
-    },
-
-    {
-      name: "Aman Patel",
-      course: "Information Technology",
-      review:
-        "Placement preparation and AI quizzes helped me improve my confidence.",
-      image: "https://i.pravatar.cc/150?img=12"
-    }
-
-  ];
-
   return (
-
     <section className="testimonials">
 
-      <motion.h2
+      <div className="testimonials-container">
 
-        initial={{opacity:0,y:40}}
+        {/* HEADER */}
 
-        whileInView={{opacity:1,y:0}}
+        <motion.div
+          className="testimonials-header"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
 
-        transition={{duration:.8}}
+          <div className="testimonials-badge">
+            <Sparkles size={15} />
+            <span>Student Experiences</span>
+          </div>
 
-      >
+          <h2>
+            Built for Students,
+            <span> Loved by Learners</span>
+          </h2>
 
-        What Students Say
+          <p>
+            See how an intelligent learning companion can make
+            studying more organized, personalized and effective.
+          </p>
 
-      </motion.h2>
+        </motion.div>
 
-      <motion.p
 
-        className="subtitle"
+        {/* CARDS */}
 
-        initial={{opacity:0}}
+        <div className="testimonials-grid">
 
-        whileInView={{opacity:1}}
+          {testimonials.map((testimonial, index) => (
 
-      >
+            <motion.div
+              className="testimonial-card"
+              key={testimonial.name}
+              initial={{
+                opacity: 0,
+                y: 35,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.12,
+              }}
+              whileHover={{
+                y: -7,
+              }}
+            >
 
-        Thousands of students trust EduNova AI.
+              {/* QUOTE */}
 
-      </motion.p>
+              <div className="quote-icon">
+                <Quote size={20} />
+              </div>
 
-      <div className="testimonial-grid">
 
-        {students.map((student,index)=>(
+              {/* STARS */}
 
-          <motion.div
+              <div className="testimonial-stars">
 
-            key={index}
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star
+                    key={star}
+                    size={15}
+                    fill="currentColor"
+                  />
+                ))}
 
-            className="testimonial-card"
+              </div>
 
-            initial={{opacity:0,y:60}}
 
-            whileInView={{opacity:1,y:0}}
+              {/* REVIEW */}
 
-            transition={{delay:index*.2}}
+              <p className="testimonial-review">
+                "{testimonial.review}"
+              </p>
 
-            whileHover={{
-              scale:1.05,
-              y:-12
-            }}
 
-          >
+              {/* USER */}
 
-            <img
-              src={student.image}
-              alt={student.name}
-            />
+              <div className="testimonial-user">
 
-            <h3>{student.name}</h3>
+                <div className="testimonial-avatar">
+                  {testimonial.initials}
+                </div>
 
-            <h4>{student.course}</h4>
+                <div>
+                  <h4>{testimonial.name}</h4>
 
-            <p>
+                  <span>
+                    <GraduationCap size={13} />
+                    {testimonial.role}
+                  </span>
+                </div>
 
-              "{student.review}"
+              </div>
 
-            </p>
+            </motion.div>
 
-            <div className="stars">
+          ))}
 
-              <FaStar/>
-              <FaStar/>
-              <FaStar/>
-              <FaStar/>
-              <FaStar/>
+        </div>
 
-            </div>
 
-          </motion.div>
+        {/* BOTTOM TRUST */}
 
-        ))}
+        <motion.div
+          className="testimonial-trust"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+
+          <div className="trust-stars">
+            <Star size={17} fill="currentColor" />
+            <Star size={17} fill="currentColor" />
+            <Star size={17} fill="currentColor" />
+            <Star size={17} fill="currentColor" />
+            <Star size={17} fill="currentColor" />
+          </div>
+
+          <span>
+            Designed around the real needs of modern students
+          </span>
+
+        </motion.div>
 
       </div>
 
     </section>
-
   );
-
 }
 
 export default Testimonials;

@@ -9,7 +9,6 @@ import {
   Sparkles,
   Layers3,
   MessageCircle,
-  Info,
   LogIn,
   LayoutDashboard,
 } from "lucide-react";
@@ -39,11 +38,6 @@ function Navbar() {
       name: "AI Chat",
       path: "/chat",
       icon: MessageCircle,
-    },
-    {
-      name: "About",
-      path: "/#about",
-      icon: Info,
     },
   ];
 

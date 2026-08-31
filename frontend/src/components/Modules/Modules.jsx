@@ -64,7 +64,7 @@ const modules = [
 
 function Modules() {
   return (
-    <section className="modules">
+   <section id="modules" className="modules">
 
       <div className="modules-container">
 

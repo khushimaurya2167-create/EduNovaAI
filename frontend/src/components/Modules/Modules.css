@@ -1,356 +1,242 @@
-.modules {
-  position: relative;
-
-  width: 100%;
-
-  padding: 110px 0;
-
+.modules-section {
+  padding: 100px 6%;
   background: #ffffff;
-
+  position: relative;
   overflow: hidden;
 }
 
 .modules-container {
-  width: min(1200px, 92%);
-
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-
-/* =========================
-   HEADER
-========================= */
+/* ================= HEADER ================= */
 
 .modules-header {
-  max-width: 720px;
-
-  margin: 0 auto 55px;
-
   text-align: center;
+  max-width: 720px;
+  margin: 0 auto 55px;
 }
 
-.modules-badge {
-  width: fit-content;
-
-  display: flex;
-
+.section-badge {
+  display: inline-flex;
   align-items: center;
-
   gap: 8px;
-
-  margin: 0 auto 18px;
-
   padding: 8px 15px;
-
-  border-radius: 50px;
-
-  background: #eef2ff;
-
-  color: #6366f1;
-
-  font-size: 12px;
-
+  border-radius: 30px;
+  background: #f1edff;
+  color: #6954d9;
+  font-size: 13px;
   font-weight: 600;
+  margin-bottom: 18px;
 }
 
 .modules-header h2 {
-  margin: 0;
-
-  font-size: clamp(35px, 4.5vw, 52px);
-
-  line-height: 1.15;
-
-  letter-spacing: -1.8px;
-
+  font-size: 42px;
+  line-height: 1.2;
   color: #172033;
+  font-weight: 700;
+  margin-bottom: 16px;
 }
 
 .modules-header h2 span {
-  background: linear-gradient(
-    90deg,
-    #6366f1,
-    #8b5cf6,
-    #0ea5e9
-  );
-
-  -webkit-background-clip: text;
-
-  background-clip: text;
-
-  color: transparent;
+  color: #7559e8;
 }
 
 .modules-header p {
-  max-width: 650px;
-
-  margin: 20px auto 0;
-
-  color: #64748b;
-
-  font-size: 15px;
-
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #727b8f;
 }
 
-
-/* =========================
-   GRID
-========================= */
+/* ================= GRID ================= */
 
 .modules-grid {
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
-  gap: 18px;
+  gap: 22px;
 }
 
-
-/* =========================
-   CARD
-========================= */
+/* ================= CARD ================= */
 
 .module-card {
   position: relative;
-
-  min-height: 330px;
-
-  padding: 27px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  border-radius: 24px;
-
+  padding: 28px;
+  min-height: 285px;
   background: #ffffff;
-
-  border: 1px solid #e8ecf3;
-
-  box-shadow:
-    0 10px 30px rgba(15, 23, 42, 0.045);
-
+  border: 1px solid #e8eaf1;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(40, 45, 70, 0.06);
+  transition: all 0.35s ease;
   overflow: hidden;
-
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
 }
 
-.module-card::after {
+.module-card::before {
   content: "";
-
   position: absolute;
-
-  width: 170px;
-  height: 170px;
-
-  right: -80px;
-  bottom: -80px;
-
+  width: 100px;
+  height: 100px;
+  right: -45px;
+  top: -45px;
+  background: #f1edff;
   border-radius: 50%;
-
-  background: rgba(99, 102, 241, 0.055);
-
-  transition: transform 0.4s ease;
+  transition: 0.4s ease;
 }
 
 .module-card:hover {
-  border-color: #d7dbff;
-
-  box-shadow:
-    0 22px 50px rgba(99, 102, 241, 0.11);
+  transform: translateY(-8px);
+  border-color: #dcd4ff;
+  box-shadow: 0 18px 45px rgba(80, 65, 150, 0.12);
 }
 
-.module-card:hover::after {
-  transform: scale(1.6);
+.module-card:hover::before {
+  transform: scale(2.5);
 }
 
-
-/* =========================
-   TOP
-========================= */
+/* ================= TOP ================= */
 
 .module-top {
-  position: relative;
-
-  z-index: 1;
-
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 24px;
 }
 
 .module-icon {
-  width: 55px;
-  height: 55px;
-
+  width: 54px;
+  height: 54px;
   display: flex;
-
   align-items: center;
   justify-content: center;
-
-  border-radius: 16px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #eef2ff,
-      #f5f3ff
-    );
-
-  color: #6366f1;
-
-  transition: 0.3s;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #eeeaff, #f8f6ff);
+  color: #7055df;
+  transition: 0.3s ease;
 }
 
 .module-card:hover .module-icon {
-  transform: rotate(-4deg) scale(1.07);
-
-  background:
-    linear-gradient(
-      135deg,
-      #e0e7ff,
-      #ede9fe
-    );
+  transform: rotate(-5deg) scale(1.08);
 }
 
-.module-number {
-  font-size: 12px;
-
-  font-weight: 700;
-
-  color: #cbd5e1;
-}
-
-
-/* =========================
-   CONTENT
-========================= */
-
-.module-content {
-  position: relative;
-
-  z-index: 1;
-
-  margin-top: 25px;
-}
-
-.module-content h3 {
-  margin: 0;
-
-  color: #1e293b;
-
-  font-size: 21px;
-
-  font-weight: 700;
-}
-
-.module-content p {
-  margin-top: 11px;
-
-  color: #64748b;
-
-  font-size: 13px;
-
-  line-height: 1.75;
-}
-
-
-/* =========================
-   FEATURES
-========================= */
-
-.module-features {
-  position: relative;
-
-  z-index: 1;
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 7px;
-
-  margin-top: auto;
-
-  padding-top: 20px;
-}
-
-.module-features span {
-  color: #64748b;
-
+.module-tag {
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #f6f7fa;
+  color: #747d90;
   font-size: 11px;
-
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.module-features span::first-letter {
-  color: #6366f1;
+/* ================= CONTENT ================= */
+
+.module-card h3 {
+  position: relative;
+  z-index: 1;
+  font-size: 20px;
+  color: #20283a;
+  margin-bottom: 12px;
 }
 
+.module-card p {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #788194;
+  margin-bottom: 22px;
+}
 
-/* =========================
-   ARROW
-========================= */
+/* ================= LINK ================= */
 
-.module-arrow {
-  position: absolute;
-
-  z-index: 2;
-
-  right: 23px;
-  bottom: 23px;
-
-  width: 35px;
-  height: 35px;
-
-  display: flex;
-
+.module-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-
-  border-radius: 50%;
-
-  background: #f8fafc;
-
-  color: #94a3b8;
-
-  transition: 0.3s;
+  gap: 7px;
+  text-decoration: none;
+  color: #6953d8;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s ease;
 }
 
-.module-card:hover .module-arrow {
-  background: #eef2ff;
-
-  color: #6366f1;
-
-  transform: translate(3px, -3px);
+.module-link svg {
+  transition: transform 0.3s ease;
 }
 
+.module-link:hover {
+  color: #5139c3;
+}
 
-/* =========================
-   TABLET
-========================= */
+.module-link:hover svg {
+  transform: translateX(5px);
+}
 
-@media (max-width: 950px) {
+/* ================= CTA ================= */
 
+.modules-cta {
+  margin-top: 55px;
+  padding: 30px 35px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f5f2ff, #faf9ff);
+  border: 1px solid #e8e2ff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.modules-cta h3 {
+  color: #20283a;
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.modules-cta p {
+  color: #7a8293;
+  font-size: 14px;
+}
+
+.modules-cta-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: #7055df;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.modules-cta-btn:hover {
+  background: #5940c8;
+  transform: translateY(-2px);
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1000px) {
   .modules-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .modules-header h2 {
+    font-size: 36px;
+  }
 }
 
+/* ================= MOBILE ================= */
 
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 600px) {
-
-  .modules {
-    padding: 75px 0;
+@media (max-width: 650px) {
+  .modules-section {
+    padding: 75px 5%;
   }
 
   .modules-header {
@@ -358,23 +244,30 @@
   }
 
   .modules-header h2 {
-    font-size: 34px;
+    font-size: 30px;
   }
 
   .modules-header p {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .modules-grid {
     grid-template-columns: 1fr;
-
-    gap: 13px;
   }
 
   .module-card {
-    min-height: 300px;
-
-    padding: 23px;
+    min-height: auto;
+    padding: 24px;
   }
 
+  .modules-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .modules-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
 }

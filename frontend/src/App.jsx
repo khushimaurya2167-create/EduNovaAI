@@ -1,7 +1,9 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
+import Welcome from "./pages/Welcome";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
+import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import StudyPlanner from "./pages/StudyPlanner";
 import ExamPrep from "./pages/ExamPrep";
@@ -14,23 +16,27 @@ function App() {
   return (
     <Routes>
 
-      <Route path="/" element={<Home />} />
+      {/* Starting Page */}
+      <Route path="/" element={<Welcome />} />
 
+      {/* Home */}
+      <Route path="/home" element={<Home />} />
+
+      {/* Authentication */}
       <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
 
+      {/* Dashboard */}
       <Route path="/dashboard" element={<Dashboard />} />
-
+      <Route path="/chat" element={<AIChat />} />
       <Route path="/study-planner" element={<StudyPlanner />} />
-
       <Route path="/exam-prep" element={<ExamPrep />} />
-
       <Route path="/progress" element={<Progress />} />
-
       <Route path="/profile" element={<Profile />} />
-
       <Route path="/settings" element={<Settings />} />
 
-      <Route path="/chat" element={<AIChat />} />
+      {/* Unknown URL */}
+      <Route path="*" element={<Navigate to="/" replace />} />
 
     </Routes>
   );

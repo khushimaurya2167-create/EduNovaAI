@@ -1,48 +1,20 @@
 import "./Navbar.css";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Bot,
   Menu,
   X,
-  Home,
   Sparkles,
-  Layers3,
-  MessageCircle,
-  LogIn,
-  LayoutDashboard,
+  ChevronDown,
 } from "lucide-react";
 import { useState } from "react";
 
 function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const location = useLocation();
-
-  const navItems = [
-    {
-      name: "Home",
-      path: "/",
-      icon: Home,
-    },
-    {
-      name: "Features",
-      path: "/#features",
-      icon: Sparkles,
-    },
-    {
-      name: "Modules",
-      path: "/#modules",
-      icon: Layers3,
-    },
-    {
-      name: "AI Chat",
-      path: "/chat",
-      icon: MessageCircle,
-    },
-  ];
+  const [mobileMenu, setMobileMenu] = useState(false);
 
   const closeMenu = () => {
-    setMenuOpen(false);
+    setMobileMenu(false);
   };
 
   return (
@@ -50,17 +22,26 @@ function Navbar() {
       className="navbar"
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
     >
       <div className="navbar-container">
 
-        {/* LOGO */}
+        {/* ================= LOGO ================= */}
+        <Link to="/home" className="navbar-logo" onClick={closeMenu}>
 
-        <Link to="/" className="navbar-logo" onClick={closeMenu}>
+          <motion.div
+            className="logo-icon"
+            whileHover={{
+              rotate: 5,
+              scale: 1.06,
+            }}
+          >
+            <Bot size={25} strokeWidth={2.2} />
 
-          <div className="logo-icon">
-            <Bot size={23} />
-          </div>
+            <span className="logo-sparkle">
+              <Sparkles size={10} />
+            </span>
+          </motion.div>
 
           <div className="logo-text">
             <h2>
@@ -72,83 +53,106 @@ function Navbar() {
 
         </Link>
 
+        {/* ================= DESKTOP NAV ================= */}
+        <ul className="nav-links">
 
-        {/* DESKTOP NAVIGATION */}
+          <li>
+            <a href="/home#home">
+              Home
+            </a>
+          </li>
 
-        <div className="desktop-nav">
+          <li>
+            <a href="/home#features">
+              Features
+            </a>
+          </li>
 
-          {navItems.map((item) => {
+          <li className="nav-dropdown">
+            <a href="/home#modules">
+              Modules
+              <ChevronDown size={14} />
+            </a>
 
-            const Icon = item.icon;
+            <div className="dropdown-menu">
+              <a href="/dashboard">
+                <Bot size={16} />
+                AI Assistant
+              </a>
 
-            const isActive =
-              item.path === "/"
-                ? location.pathname === "/"
-                : location.pathname === item.path;
+              <a href="/study-planner">
+                <Sparkles size={16} />
+                Study Planner
+              </a>
 
-            return (
-              <Link
-                key={item.name}
-                to={item.path}
-                className={`nav-item ${
-                  isActive ? "active" : ""
-                }`}
-              >
-                <Icon size={15} />
-                {item.name}
-              </Link>
-            );
-          })}
+              <a href="/exam-prep">
+                <Sparkles size={16} />
+                Exam Preparation
+              </a>
+            </div>
+          </li>
 
-        </div>
+          <li>
+            <a href="/home#how-it-works">
+              How It Works
+            </a>
+          </li>
 
+          <li>
+            <a href="/home#about">
+              About
+            </a>
+          </li>
 
-        {/* RIGHT SIDE */}
+        </ul>
 
+        {/* ================= RIGHT BUTTONS ================= */}
         <div className="navbar-actions">
 
-          <Link to="/login" className="login-link">
-
-            <LogIn size={16} />
-
-            <span>Login</span>
-
+          <Link to="/login">
+            <motion.button
+              className="login-btn"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Login
+            </motion.button>
           </Link>
 
-          <Link to="/dashboard" className="dashboard-btn">
-
-            <LayoutDashboard size={16} />
-
-            Dashboard
-
+          <Link to="/register">
+            <motion.button
+              className="start-btn"
+              whileHover={{
+                y: -2,
+                scale: 1.02,
+              }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Get Started
+              <span>→</span>
+            </motion.button>
           </Link>
 
         </div>
 
-
-        {/* MOBILE MENU BUTTON */}
-
+        {/* ================= MOBILE BUTTON ================= */}
         <button
           className="mobile-menu-btn"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMobileMenu(!mobileMenu)}
           aria-label="Toggle menu"
         >
-          {menuOpen ? (
-            <X size={23} />
+          {mobileMenu ? (
+            <X size={24} />
           ) : (
-            <Menu size={23} />
+            <Menu size={24} />
           )}
         </button>
 
       </div>
 
-
-      {/* MOBILE MENU */}
-
+      {/* ================= MOBILE MENU ================= */}
       <AnimatePresence>
-
-        {menuOpen && (
-
+        {mobileMenu && (
           <motion.div
             className="mobile-menu"
             initial={{
@@ -165,50 +169,48 @@ function Navbar() {
             }}
           >
 
-            {navItems.map((item) => {
+            <a href="/home#home" onClick={closeMenu}>
+              Home
+            </a>
 
-              const Icon = item.icon;
+            <a href="/home#features" onClick={closeMenu}>
+              Features
+            </a>
 
-              return (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className="mobile-nav-item"
-                  onClick={closeMenu}
-                >
-                  <Icon size={17} />
-                  {item.name}
-                </Link>
-              );
+            <a href="/home#modules" onClick={closeMenu}>
+              Modules
+            </a>
 
-            })}
-
-
-            <Link
-              to="/login"
-              className="mobile-login"
+            <a
+              href="/home#how-it-works"
               onClick={closeMenu}
             >
-              <LogIn size={17} />
-              Login
-            </Link>
+              How It Works
+            </a>
 
+            <a href="/home#about" onClick={closeMenu}>
+              About
+            </a>
 
-            <Link
-              to="/dashboard"
-              className="mobile-dashboard"
-              onClick={closeMenu}
-            >
-              <LayoutDashboard size={17} />
-              Dashboard
-            </Link>
+            <div className="mobile-actions">
+
+              <Link to="/login" onClick={closeMenu}>
+                <button className="mobile-login">
+                  Login
+                </button>
+              </Link>
+
+              <Link to="/register" onClick={closeMenu}>
+                <button className="mobile-start">
+                  Get Started →
+                </button>
+              </Link>
+
+            </div>
 
           </motion.div>
-
         )}
-
       </AnimatePresence>
-
     </motion.nav>
   );
 }

@@ -1,111 +1,82 @@
-import "./Statistics.css";
 import { motion } from "framer-motion";
 import {
   Users,
-  Brain,
   BookOpen,
-  Target,
-  TrendingUp,
+  BrainCircuit,
+  GraduationCap,
 } from "lucide-react";
-
-const statistics = [
-  {
-    icon: Users,
-    value: "10K+",
-    label: "Students",
-    description: "Learning with EduNova",
-  },
-  {
-    icon: Brain,
-    value: "50K+",
-    label: "AI Sessions",
-    description: "Smart conversations",
-  },
-  {
-    icon: BookOpen,
-    value: "1K+",
-    label: "Study Resources",
-    description: "Notes, PDFs & more",
-  },
-  {
-    icon: Target,
-    value: "95%",
-    label: "Learning Focus",
-    description: "Better study experience",
-  },
-];
+import "./Statistics.css";
 
 function Statistics() {
+  const stats = [
+    {
+      icon: Users,
+      number: "10K+",
+      label: "Students",
+      description: "Learning with EduNova",
+    },
+    {
+      icon: BookOpen,
+      number: "500+",
+      label: "Study Resources",
+      description: "Notes & learning materials",
+    },
+    {
+      icon: BrainCircuit,
+      number: "24/7",
+      label: "AI Assistance",
+      description: "Always ready to help",
+    },
+    {
+      icon: GraduationCap,
+      number: "95%",
+      label: "Success Rate",
+      description: "Better learning outcomes",
+    },
+  ];
+
   return (
     <section className="statistics">
-
       <div className="statistics-container">
 
-        {/* Heading */}
-        <motion.div
-          className="statistics-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="statistics-title">
-            <TrendingUp size={20} />
-            <span>EduNova Impact</span>
-          </div>
+        {stats.map((stat, index) => {
+          const Icon = stat.icon;
 
-          <h2>
-            Smarter Learning Starts
-            <span> With AI</span>
-          </h2>
+          return (
+            <motion.div
+              className="stat-card"
+              key={stat.label}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{
+                duration: 0.6,
+                delay: index * 0.12,
+              }}
+              whileHover={{
+                y: -6,
+              }}
+            >
+              <div className="stat-icon">
+                <Icon size={23} strokeWidth={2} />
+              </div>
 
-          <p>
-            Everything students need to learn, prepare and grow —
-            powered by intelligent technology.
-          </p>
-        </motion.div>
+              <div className="stat-content">
+                <h3>{stat.number}</h3>
 
-        {/* Statistics Cards */}
-        <div className="statistics-grid">
+                <p className="stat-label">
+                  {stat.label}
+                </p>
 
-          {statistics.map((item, index) => {
-
-            const Icon = item.icon;
-
-            return (
-              <motion.div
-                className="stat-card"
-                key={item.label}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.1,
-                }}
-                whileHover={{ y: -8 }}
-              >
-
-                <div className="stat-icon">
-                  <Icon size={23} />
-                </div>
-
-                <div className="stat-content">
-                  <h3>{item.value}</h3>
-
-                  <h4>{item.label}</h4>
-
-                  <p>{item.description}</p>
-                </div>
-
-              </motion.div>
-            );
-          })}
-
-        </div>
+                <span>
+                  {stat.description}
+                </span>
+              </div>
+            </motion.div>
+          );
+        })}
 
       </div>
-
     </section>
   );
 }

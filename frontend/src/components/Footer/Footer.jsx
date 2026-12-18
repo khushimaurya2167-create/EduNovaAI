@@ -10,9 +10,7 @@ import {
   MapPin,
   Phone,
   ArrowUp,
-  Instagram,
-  Linkedin,
-  Github,
+  Share2,
 } from "lucide-react";
 
 function Footer() {
@@ -53,21 +51,21 @@ function Footer() {
 
           {/* SOCIAL */}
 
-          <div className="footer-social">
+    <div className="footer-social">
 
-            <a href="#" aria-label="Instagram">
-              <Instagram size={17} />
-            </a>
+  <a href="#" aria-label="Social Media">
+    <Share2 size={17} />
+  </a>
 
-            <a href="#" aria-label="LinkedIn">
-              <Linkedin size={17} />
-            </a>
+  <a href="#" aria-label="LinkedIn">
+    <Share2 size={17} />
+  </a>
 
-            <a href="#" aria-label="GitHub">
-              <Github size={17} />
-            </a>
+  <a href="#" aria-label="GitHub">
+    <Share2 size={17} />
+  </a>
 
-          </div>
+</div>
 
         </div>
 

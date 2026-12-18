@@ -1,114 +1,201 @@
-import "./Hero.css";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
-  Sparkles,
   ArrowRight,
   Play,
-  Brain,
+  Sparkles,
+  BrainCircuit,
   BookOpen,
-  Mic,
-  ShieldCheck,
-  Bot,
+  GraduationCap,
+  MessageCircle,
+  BarChart3,
+  CalendarDays,
 } from "lucide-react";
+import "./Hero.css";
 
 function Hero() {
+  const navigate = useNavigate();
+
+  const scrollToFeatures = () => {
+    document.getElementById("features")?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section className="hero">
-
       {/* Background decorations */}
-      <div className="hero-bg-orb hero-orb-one"></div>
-      <div className="hero-bg-orb hero-orb-two"></div>
+      <div className="hero-glow glow-one"></div>
+      <div className="hero-glow glow-two"></div>
       <div className="hero-grid"></div>
 
       <div className="hero-container">
 
         {/* ================= LEFT CONTENT ================= */}
         <motion.div
-          className="hero-left"
+          className="hero-content"
           initial={{ opacity: 0, x: -60 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
-
-          {/* Small badge */}
+          {/* Badge */}
           <motion.div
             className="hero-badge"
-            initial={{ opacity: 0, y: -15 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
+            transition={{ delay: 0.2 }}
           >
-            <Sparkles size={16} />
+            <Sparkles size={17} />
             <span>AI-Powered Student Assistant</span>
           </motion.div>
 
           {/* Heading */}
-          <h1>
+          <h1 className="hero-title">
             Learn Smarter.
             <br />
-            <span>Achieve More.</span>
+            <span>Grow Faster.</span>
           </h1>
 
           <p className="hero-description">
-            Meet <strong>EduNova AI</strong> — your intelligent student
-            companion for learning, exam preparation, personalized study
-            planning and placement readiness.
+            Your intelligent AI companion for learning, exam preparation,
+            study planning, doubt solving and building a successful future.
           </p>
 
           {/* Buttons */}
           <div className="hero-buttons">
-
-            <Link to="/login" className="hero-primary-btn">
-              Get Started
+            <motion.button
+              className="hero-primary-btn"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => navigate("/register")}
+            >
+              Start Learning
               <ArrowRight size={19} />
-            </Link>
+            </motion.button>
 
-            <a href="#features" className="hero-secondary-btn">
+            <motion.button
+              className="hero-secondary-btn"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={scrollToFeatures}
+            >
               <Play size={17} />
-              Explore EduNova
-            </a>
-
+              Explore Features
+            </motion.button>
           </div>
 
-          {/* Trust points */}
-          <div className="hero-trust">
-
-            <div className="trust-item">
-              <ShieldCheck size={18} />
-              <span>Student Focused</span>
+          {/* Mini Features */}
+          <div className="hero-mini-features">
+            <div className="mini-feature">
+              <div className="mini-icon">
+                <BrainCircuit size={17} />
+              </div>
+              <span>AI Guidance</span>
             </div>
 
-            <div className="trust-item">
-              <Brain size={18} />
-              <span>AI Powered</span>
-            </div>
-
-            <div className="trust-item">
-              <BookOpen size={18} />
+            <div className="mini-feature">
+              <div className="mini-icon">
+                <BookOpen size={17} />
+              </div>
               <span>Smart Learning</span>
             </div>
 
+            <div className="mini-feature">
+              <div className="mini-icon">
+                <GraduationCap size={17} />
+              </div>
+              <span>Exam Ready</span>
+            </div>
           </div>
-
         </motion.div>
 
-
-        {/* ================= RIGHT AI VISUAL ================= */}
+        {/* ================= RIGHT ROBOT ================= */}
         <motion.div
-          className="hero-right"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.2 }}
+          className="hero-visual"
+          initial={{ opacity: 0, x: 60, scale: 0.9 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 1 }}
         >
 
-          {/* Glow */}
-          <div className="robot-glow"></div>
+          {/* Robot Aura */}
+          <div className="robot-aura"></div>
+          <div className="robot-aura aura-two"></div>
 
-          {/* Main AI card */}
+          {/* Floating AI Card */}
           <motion.div
-            className="ai-robot-card"
+            className="floating-card ai-card"
             animate={{
-              y: [0, -12, 0],
+              y: [0, -10, 0],
+            }}
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <div className="floating-card-icon">
+              <MessageCircle size={18} />
+            </div>
+
+            <div>
+              <strong>AI Assistant</strong>
+              <span>Ask me anything</span>
+            </div>
+          </motion.div>
+
+          {/* Study Planner Card */}
+          <motion.div
+            className="floating-card planner-card"
+            animate={{
+              y: [0, 10, 0],
+            }}
+            transition={{
+              duration: 3.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <div className="floating-card-icon planner-icon">
+              <CalendarDays size={18} />
+            </div>
+
+            <div>
+              <strong>Study Planner</strong>
+              <span>Today's goal: 3 hrs</span>
+            </div>
+          </motion.div>
+
+          {/* Progress Card */}
+          <motion.div
+            className="floating-card progress-card"
+            animate={{
+              y: [0, -7, 0],
+            }}
+            transition={{
+              duration: 3.2,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <div className="progress-icon">
+              <BarChart3 size={19} />
+            </div>
+
+            <div className="progress-info">
+              <span>Learning Progress</span>
+              <strong>76%</strong>
+            </div>
+
+            <div className="progress-line">
+              <div></div>
+            </div>
+          </motion.div>
+
+          {/* ================= ROBOT ================= */}
+          <motion.div
+            className="professional-robot"
+            animate={{
+              y: [0, -8, 0],
             }}
             transition={{
               duration: 4,
@@ -117,139 +204,173 @@ function Hero() {
             }}
           >
 
-            {/* Top status */}
-            <div className="robot-card-top">
+            {/* Antenna */}
+            <div className="robot-antenna">
+              <div className="antenna-ball"></div>
+            </div>
 
-              <div className="online-status">
-                <span></span>
-                AI Online
+            {/* Head */}
+            <div className="robot-head">
+
+              {/* Ear */}
+              <div className="robot-ear ear-left">
+                <div></div>
               </div>
 
-              <div className="robot-mini-icon">
-                <Bot size={20} />
+              <div className="robot-ear ear-right">
+                <div></div>
               </div>
+
+              {/* Face */}
+              <div className="robot-face">
+
+                <div className="robot-eyes">
+                  <motion.div
+                    className="robot-eye"
+                    animate={{
+                      scaleY: [1, 1, 0.15, 1, 1],
+                    }}
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      times: [0, 0.85, 0.9, 0.95, 1],
+                    }}
+                  ></motion.div>
+
+                  <motion.div
+                    className="robot-eye"
+                    animate={{
+                      scaleY: [1, 1, 0.15, 1, 1],
+                    }}
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      times: [0, 0.85, 0.9, 0.95, 1],
+                    }}
+                  ></motion.div>
+                </div>
+
+                <div className="robot-smile"></div>
+              </div>
+            </div>
+
+            {/* Neck */}
+            <div className="robot-neck"></div>
+
+            {/* Body */}
+            <div className="robot-body">
+
+              {/* Chest panel */}
+              <div className="robot-chest">
+                <div className="chest-logo">
+                  <BrainCircuit size={28} />
+                </div>
+
+                <span>EDUNOVA</span>
+              </div>
+
+              {/* Left Shoulder */}
+              <div className="robot-shoulder shoulder-left"></div>
+
+              {/* Right Shoulder */}
+              <div className="robot-shoulder shoulder-right"></div>
+
+              {/* Arms */}
+              <motion.div
+                className="robot-arm arm-left"
+                animate={{
+                  rotate: [8, 3, 8],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <div className="robot-upper-arm"></div>
+                <div className="robot-hand">
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="robot-arm arm-right"
+                animate={{
+                  rotate: [-5, -10, -5],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <div className="robot-upper-arm"></div>
+                <div className="robot-hand">
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
+              </motion.div>
 
             </div>
 
-            {/* Robot */}
-            <div className="robot-stage">
+            {/* Tablet */}
+            <motion.div
+              className="robot-tablet"
+              animate={{
+                rotate: [-2, 1, -2],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <div className="tablet-screen">
+                <div className="tablet-header">
+                  <span>EduNova AI</span>
+                  <div></div>
+                </div>
 
-              <div className="robot-ring ring-one"></div>
-              <div className="robot-ring ring-two"></div>
-
-              <div className="robot-face">
-
-                <div className="robot-antenna">
+                <div className="tablet-chart">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
                   <span></span>
                 </div>
 
-                <div className="robot-head">
-
-                  <div className="robot-ear left-ear"></div>
-                  <div className="robot-ear right-ear"></div>
-
-                  <div className="robot-eyes">
-                    <span></span>
-                    <span></span>
-                  </div>
-
-                  <div className="robot-mouth"></div>
-
+                <div className="tablet-lines">
+                  <i></i>
+                  <i></i>
+                  <i></i>
                 </div>
-
-                <div className="robot-body">
-
-                  <div className="robot-chest">
-                    <Sparkles size={22} />
-                  </div>
-
-                  <div className="robot-body-line"></div>
-
-                </div>
-
               </div>
+            </motion.div>
 
-            </div>
-
-            {/* Robot information */}
-            <div className="robot-info">
-
-              <h2>EduNova AI</h2>
-
-              <p>
-                Your intelligent learning companion
-              </p>
-
-            </div>
-
-            {/* Bottom features */}
-            <div className="robot-features">
-
-              <div className="robot-feature">
-                <Brain size={17} />
-                <span>Learn</span>
-              </div>
-
-              <div className="robot-feature">
-                <BookOpen size={17} />
-                <span>Prepare</span>
-              </div>
-
-              <div className="robot-feature">
-                <Mic size={17} />
-                <span>Talk</span>
-              </div>
-
-            </div>
-
-          </motion.div>
-
-
-          {/* Floating card 1 */}
-          <motion.div
-            className="floating-card floating-card-one"
-            animate={{ y: [0, -8, 0] }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            <div className="floating-icon">
-              <Brain size={19} />
-            </div>
-
-            <div>
-              <strong>AI Learning</strong>
-              <span>Personalized for you</span>
+            {/* Bottom */}
+            <div className="robot-base">
+              <div></div>
+              <div></div>
             </div>
           </motion.div>
 
+          {/* Books */}
+          <div className="robot-books">
+            <div className="book book-one">AI & ML</div>
+            <div className="book book-two">DATABASE</div>
+            <div className="book book-three">PYTHON</div>
+          </div>
 
-          {/* Floating card 2 */}
-          <motion.div
-            className="floating-card floating-card-two"
-            animate={{ y: [0, 8, 0] }}
-            transition={{
-              duration: 3.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            <div className="floating-icon">
-              <BookOpen size={19} />
-            </div>
-
-            <div>
-              <strong>Exam Ready</strong>
-              <span>Smart preparation</span>
-            </div>
-          </motion.div>
-
+          {/* Decorative dots */}
+          <div className="decor-dot dot-one"></div>
+          <div className="decor-dot dot-two"></div>
+          <div className="decor-dot dot-three"></div>
+          <div className="decor-ring"></div>
         </motion.div>
-
       </div>
-
     </section>
   );
 }

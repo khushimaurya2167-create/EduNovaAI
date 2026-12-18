@@ -1,140 +1,346 @@
-.how-it-works {
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.how-section {
   position: relative;
 
-  width: 100%;
+  padding: 105px 6%;
 
-  padding: 110px 0;
-
-  background: #f8fafc;
+  background:
+    linear-gradient(
+      180deg,
+      #f8fbff 0%,
+      #ffffff 100%
+    );
 
   overflow: hidden;
 }
 
 .how-container {
-  width: min(1000px, 92%);
+  max-width: 1100px;
 
-  margin: 0 auto;
+  margin: auto;
 }
 
-
-/* =========================
+/* =========================================
    HEADER
-========================= */
+========================================= */
 
 .how-header {
   max-width: 700px;
 
-  margin: 0 auto 70px;
+  margin: 0 auto 75px;
 
   text-align: center;
 }
 
 .how-badge {
-  width: fit-content;
+  color: #0f766e;
 
-  display: flex;
+  background: #ecfdf5;
 
-  align-items: center;
-
-  gap: 8px;
-
-  margin: 0 auto 18px;
-
-  padding: 8px 15px;
-
-  border-radius: 50px;
-
-  background: #eef2ff;
-
-  color: #6366f1;
-
-  font-size: 12px;
-
-  font-weight: 600;
+  border-color: #d1fae5;
 }
 
 .how-header h2 {
-  margin: 0;
+  margin: 0 0 16px;
 
-  font-size: clamp(35px, 4.5vw, 52px);
+  color: #172554;
 
-  line-height: 1.15;
+  font-size: clamp(35px, 4vw, 49px);
 
-  letter-spacing: -1.8px;
+  line-height: 1.12;
 
-  color: #172033;
+  letter-spacing: -1.6px;
+
+  font-weight: 800;
 }
 
 .how-header h2 span {
-  background: linear-gradient(
-    90deg,
-    #6366f1,
-    #8b5cf6,
-    #0ea5e9
-  );
+  background:
+    linear-gradient(
+      90deg,
+      #0891b2,
+      #0ea5e9,
+      #10b981
+    );
 
   -webkit-background-clip: text;
 
-  background-clip: text;
-
-  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .how-header p {
   max-width: 650px;
 
-  margin: 18px auto 0;
+  margin: auto;
 
   color: #64748b;
 
-  font-size: 15px;
+  font-size: 14px;
 
   line-height: 1.8;
 }
 
+/* =========================================
+   TIMELINE
+========================================= */
 
-/* =========================
-   STEPS
-========================= */
-
-.steps-wrapper {
+.how-timeline {
   position: relative;
+
+  width: 100%;
 }
 
-.step-row {
+/* Center Line */
+
+.timeline-line {
+  position: absolute;
+
+  top: 20px;
+  bottom: 20px;
+
+  left: 50%;
+
+  width: 2px;
+
+  transform: translateX(-50%);
+
+  background: #e2e8f0;
+
+  overflow: hidden;
+}
+
+.timeline-progress {
+  width: 100%;
+  height: 0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #06b6d4,
+      #0ea5e9,
+      #10b981
+    );
+
+  border-radius: 10px;
+}
+
+/* =========================================
+   STEP
+========================================= */
+
+.how-step {
   position: relative;
+
+  min-height: 170px;
 
   display: grid;
 
-  grid-template-columns: 80px 1fr;
-
-  gap: 25px;
-
-  min-height: 190px;
-}
-
-
-/* =========================
-   TIMELINE
-========================= */
-
-.timeline {
-  position: relative;
-
-  display: flex;
-
-  flex-direction: column;
+  grid-template-columns: 1fr 90px 1fr;
 
   align-items: center;
 }
 
-.timeline-number {
+/* =========================================
+   CARDS
+========================================= */
+
+.step-card {
   position: relative;
 
-  z-index: 2;
+  width: 100%;
 
-  width: 54px;
-  height: 54px;
+  max-width: 430px;
+
+  padding: 22px;
+
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  border: 1px solid #e4ebf2;
+
+  box-shadow:
+    0 10px 35px rgba(15, 23, 42, 0.055);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(14, 165, 233, 0.22);
+
+  box-shadow:
+    0 18px 40px rgba(14, 165, 233, 0.09);
+}
+
+.step-left .step-card {
+  grid-column: 1;
+
+  justify-self: end;
+}
+
+.step-right .step-card {
+  grid-column: 3;
+
+  justify-self: start;
+}
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.step-card-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 17px;
+}
+
+.step-number {
+  color: #0891b2;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.step-label {
+  padding: 5px 9px;
+
+  border-radius: 50px;
+
+  color: #64748b;
+
+  background: #f8fafc;
+
+  border: 1px solid #edf2f7;
+
+  font-size: 8px;
+
+  font-weight: 700;
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+.step-card-main {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 14px;
+}
+
+.step-icon {
+  flex-shrink: 0;
+
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  color: #0891b2;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ecfeff,
+      #e0f2fe
+    );
+
+  transition: 0.3s ease;
+}
+
+.step-card:hover .step-icon {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.step-card-main h3 {
+  margin: 2px 0 7px;
+
+  color: #1e293b;
+
+  font-size: 17px;
+
+  font-weight: 750;
+}
+
+.step-card-main p {
+  margin: 0;
+
+  color: #718096;
+
+  font-size: 11px;
+
+  line-height: 1.7;
+}
+
+/* =========================================
+   ARROW
+========================================= */
+
+.step-arrow {
+  position: absolute;
+
+  right: 18px;
+  bottom: 17px;
+
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  color: #94a3b8;
+
+  background: #f8fafc;
+
+  transition: 0.25s ease;
+}
+
+.step-card:hover .step-arrow {
+  color: white;
+
+  background: #0891b2;
+
+  transform: translateX(3px);
+}
+
+/* =========================================
+   TIMELINE NODE
+========================================= */
+
+.timeline-node {
+  grid-column: 2;
+
+  grid-row: 1;
+
+  justify-self: center;
+
+  width: 48px;
+  height: 48px;
 
   display: flex;
 
@@ -143,206 +349,110 @@
 
   border-radius: 50%;
 
-  background: #ffffff;
+  background: white;
 
-  border: 2px solid #6366f1;
-
-  color: #6366f1;
-
-  font-size: 13px;
-
-  font-weight: 800;
+  border: 2px solid #dbeafe;
 
   box-shadow:
-    0 8px 25px rgba(99, 102, 241, 0.12);
+    0 6px 20px rgba(14, 165, 233, 0.1);
+
+  z-index: 3;
 }
 
-.timeline-line {
-  width: 2px;
+.timeline-node::before {
+  content: "";
 
-  flex: 1;
+  position: absolute;
 
-  min-height: 120px;
+  width: 31px;
+  height: 31px;
 
-  margin-top: 8px;
-
-  background:
-    linear-gradient(
-      to bottom,
-      #c7d2fe,
-      #e2e8f0
-    );
-}
-
-
-/* =========================
-   CARD
-========================= */
-
-.step-card {
-  position: relative;
-
-  display: flex;
-
-  gap: 22px;
-
-  margin-bottom: 25px;
-
-  padding: 27px;
-
-  border-radius: 22px;
-
-  background: #ffffff;
-
-  border: 1px solid #e7ebf2;
-
-  box-shadow:
-    0 10px 30px rgba(15, 23, 42, 0.045);
-
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.step-card:hover {
-  border-color: #d7dbff;
-
-  box-shadow:
-    0 20px 45px rgba(99, 102, 241, 0.1);
-}
-
-
-/* =========================
-   ICON
-========================= */
-
-.step-icon {
-  flex-shrink: 0;
-
-  width: 56px;
-  height: 56px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 16px;
+  border-radius: 50%;
 
   background:
     linear-gradient(
       135deg,
-      #eef2ff,
-      #f5f3ff
+      #0891b2,
+      #0ea5e9,
+      #10b981
     );
-
-  color: #6366f1;
 }
 
+.timeline-node span {
+  position: relative;
 
-/* =========================
-   CONTENT
-========================= */
+  z-index: 2;
 
-.step-content {
-  flex: 1;
-}
-
-.step-label {
-  display: inline-block;
-
-  margin-bottom: 7px;
-
-  color: #8b5cf6;
-
-  font-size: 10px;
-
-  font-weight: 800;
-
-  letter-spacing: 1px;
-}
-
-.step-content h3 {
-  margin: 0;
-
-  color: #1e293b;
-
-  font-size: 21px;
-
-  font-weight: 700;
-}
-
-.step-content p {
-  max-width: 650px;
-
-  margin-top: 9px;
-
-  color: #64748b;
-
-  font-size: 13px;
-
-  line-height: 1.7;
-}
-
-
-/* =========================
-   POINTS
-========================= */
-
-.step-points {
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: 9px 20px;
-
-  margin-top: 16px;
-}
-
-.step-points span {
-  display: flex;
-
-  align-items: center;
-
-  gap: 5px;
-
-  color: #64748b;
+  color: white;
 
   font-size: 11px;
 
-  font-weight: 500;
+  font-weight: 800;
 }
 
-.step-points svg {
-  color: #6366f1;
+.step-space {
+  grid-column: 3;
 }
 
+/* =========================================
+   DIFFERENT ICON COLORS
+========================================= */
 
-/* =========================
+.how-step:nth-child(3) .step-icon {
+  color: #059669;
+
+  background: #ecfdf5;
+}
+
+.how-step:nth-child(4) .step-icon {
+  color: #7c3aed;
+
+  background: #f5f3ff;
+}
+
+.how-step:nth-child(5) .step-icon {
+  color: #ea580c;
+
+  background: #fff7ed;
+}
+
+.how-step:nth-child(6) .step-icon {
+  color: #db2777;
+
+  background: #fdf2f8;
+}
+
+.how-step:nth-child(7) .step-icon {
+  color: #2563eb;
+
+  background: #eff6ff;
+}
+
+/* =========================================
    BOTTOM
-========================= */
+========================================= */
 
 .how-bottom {
+  margin-top: 65px;
+
+  padding: 22px 25px;
+
   display: flex;
 
   align-items: center;
 
-  gap: 17px;
-
-  margin-top: 25px;
-
-  padding: 22px 25px;
+  gap: 16px;
 
   border-radius: 18px;
 
   background:
     linear-gradient(
-      135deg,
-      #eef2ff,
-      #f5f3ff
+      100deg,
+      #f0fdfa,
+      #eff6ff
     );
 
-  border: 1px solid #e0e7ff;
+  border: 1px solid #dceff1;
 }
 
 .how-bottom-icon {
@@ -358,92 +468,178 @@
 
   border-radius: 14px;
 
-  background: #ffffff;
+  color: white;
 
-  color: #6366f1;
+  background:
+    linear-gradient(
+      135deg,
+      #0891b2,
+      #10b981
+    );
 }
 
-.how-bottom strong {
-  color: #334155;
+.how-bottom h3 {
+  margin: 0 0 4px;
+
+  color: #172554;
 
   font-size: 14px;
+
+  font-weight: 750;
 }
 
 .how-bottom p {
-  margin-top: 4px;
+  margin: 0;
 
   color: #64748b;
 
-  font-size: 11px;
+  font-size: 10px;
 }
 
+.how-bottom-dots {
+  margin-left: auto;
 
-/* =========================
-   MOBILE
-========================= */
+  display: flex;
 
-@media (max-width: 650px) {
+  gap: 5px;
+}
 
-  .how-it-works {
-    padding: 75px 0;
+.how-bottom-dots span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #0ea5e9;
+}
+
+.how-bottom-dots span:nth-child(2) {
+  background: #10b981;
+}
+
+.how-bottom-dots span:nth-child(3) {
+  background: #8b5cf6;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 800px) {
+
+  .how-section {
+    padding: 80px 5%;
   }
 
   .how-header {
-    margin-bottom: 45px;
+    margin-bottom: 50px;
   }
 
-  .how-header h2 {
-    font-size: 34px;
-  }
+  .how-step {
+    grid-template-columns: 55px 1fr;
 
-  .how-header p {
-    font-size: 13px;
-  }
-
-  .step-row {
-    grid-template-columns: 48px 1fr;
-
-    gap: 13px;
-  }
-
-  .timeline-number {
-    width: 42px;
-    height: 42px;
-
-    font-size: 10px;
+    min-height: 150px;
   }
 
   .timeline-line {
-    min-height: 160px;
+    left: 26px;
+
+    transform: none;
   }
 
-  .step-card {
-    flex-direction: column;
+  .timeline-node {
+    grid-column: 1;
 
-    gap: 15px;
+    grid-row: 1;
 
-    padding: 20px;
-
-    margin-bottom: 18px;
+    width: 43px;
+    height: 43px;
   }
 
-  .step-icon {
-    width: 48px;
-    height: 48px;
+  .timeline-node::before {
+    width: 28px;
+    height: 28px;
   }
 
-  .step-content h3 {
-    font-size: 18px;
+  .step-left .step-card,
+  .step-right .step-card {
+    grid-column: 2;
+
+    justify-self: stretch;
+
+    max-width: none;
   }
 
-  .step-content p {
+  .step-space {
+    display: none;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+
+  .how-section {
+    padding: 70px 18px;
+  }
+
+  .how-header h2 {
+    font-size: 32px;
+  }
+
+  .how-header p {
     font-size: 12px;
   }
 
-  .step-points {
-    flex-direction: column;
+  .how-step {
+    grid-template-columns: 45px 1fr;
 
-    gap: 7px;
+    min-height: 165px;
+  }
+
+  .timeline-line {
+    left: 21px;
+  }
+
+  .timeline-node {
+    width: 38px;
+    height: 38px;
+  }
+
+  .timeline-node::before {
+    width: 25px;
+    height: 25px;
+  }
+
+  .timeline-node span {
+    font-size: 9px;
+  }
+
+  .step-card {
+    padding: 18px;
+
+    border-radius: 16px;
+  }
+
+  .step-card-main {
+    gap: 10px;
+  }
+
+  .step-icon {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 12px;
+  }
+
+  .step-card-main h3 {
+    font-size: 15px;
+  }
+
+  .step-card-main p {
+    font-size: 10px;
   }
 
   .how-bottom {
@@ -452,4 +648,7 @@
     padding: 18px;
   }
 
+  .how-bottom-dots {
+    display: none;
+  }
 }

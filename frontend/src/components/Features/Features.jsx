@@ -1,107 +1,108 @@
-import "./Features.css";
 import { motion } from "framer-motion";
 import {
-  Brain,
-  CalendarCheck,
+  BrainCircuit,
+  CalendarDays,
   FileText,
-  BriefcaseBusiness,
+  Target,
+  BarChart3,
   MessageCircle,
-  Eye,
   ArrowUpRight,
   Sparkles,
 } from "lucide-react";
-
-const features = [
-  {
-    icon: Brain,
-    title: "AI Learning Assistant",
-    description:
-      "Understand difficult concepts with simple, personalized AI explanations whenever you need help.",
-    tag: "Smart Learning",
-  },
-  {
-    icon: CalendarCheck,
-    title: "Smart Study Planner",
-    description:
-      "Create personalized study schedules based on your subjects, goals, exams and available time.",
-    tag: "Plan Better",
-  },
-  {
-    icon: FileText,
-    title: "AI Exam Preparation",
-    description:
-      "Prepare smarter with notes, important questions, practice tests and AI-powered revision support.",
-    tag: "Exam Ready",
-  },
-  {
-    icon: BriefcaseBusiness,
-    title: "Placement Preparation",
-    description:
-      "Improve your placement readiness with aptitude practice, interview preparation and resume guidance.",
-    tag: "Career Growth",
-  },
-  {
-    icon: MessageCircle,
-    title: "AI Voice & Chat",
-    description:
-      "Talk to EduNova naturally through AI chat and voice interaction for a more engaging learning experience.",
-    tag: "AI Companion",
-  },
-  {
-    icon: Eye,
-    title: "Focus Monitoring",
-    description:
-      "Monitor learning engagement and focus levels to build better study habits and improve productivity.",
-    tag: "Stay Focused",
-  },
-];
+import "./Features.css";
 
 function Features() {
-  return (
-    <section className="features" id="features">
+  const features = [
+    {
+      icon: BrainCircuit,
+      title: "AI Learning Assistant",
+      description:
+        "Get instant explanations, personalized guidance and smart answers whenever you need help.",
+      tag: "AI Powered",
+      className: "feature-blue",
+    },
+    {
+      icon: CalendarDays,
+      title: "Smart Study Planner",
+      description:
+        "Create an organized study schedule based on your subjects, goals and available study time.",
+      tag: "Plan Better",
+      className: "feature-green",
+    },
+    {
+      icon: FileText,
+      title: "Document Analysis",
+      description:
+        "Upload your notes, PDFs or study material and let EduNova AI simplify complex topics.",
+      tag: "Smart Analysis",
+      className: "feature-purple",
+    },
+    {
+      icon: Target,
+      title: "Exam Preparation",
+      description:
+        "Practice important questions, mock tests and revision topics to become exam ready.",
+      tag: "Exam Ready",
+      className: "feature-orange",
+    },
+    {
+      icon: BarChart3,
+      title: "Progress Tracking",
+      description:
+        "Track your learning progress, study time, performance and achievements in one place.",
+      tag: "Track Growth",
+      className: "feature-pink",
+    },
+    {
+      icon: MessageCircle,
+      title: "24/7 Doubt Solver",
+      description:
+        "Ask questions anytime and get simple, step-by-step explanations from your AI companion.",
+      tag: "Always Available",
+      className: "feature-cyan",
+    },
+  ];
 
+  return (
+    <section className="features-section">
       <div className="features-container">
 
         {/* ================= HEADER ================= */}
 
         <motion.div
           className="features-header"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
-
-          <div className="features-badge">
-            <Sparkles size={16} />
-            <span>Powerful AI Features</span>
+          <div className="section-badge">
+            <Sparkles size={15} />
+            Powerful Learning Features
           </div>
 
           <h2>
-            Everything You Need
-            <br />
-            <span>To Learn & Grow</span>
+            Everything You Need to
+            <span> Learn Smarter</span>
           </h2>
 
           <p>
-            EduNova AI brings learning, exam preparation, productivity
-            and career development together in one intelligent platform.
+            EduNova AI brings intelligent learning tools together in one
+            simple platform — helping you study better, prepare faster and
+            achieve your academic goals.
           </p>
-
         </motion.div>
-
 
         {/* ================= FEATURE GRID ================= */}
 
         <div className="features-grid">
 
           {features.map((feature, index) => {
-
             const Icon = feature.icon;
 
             return (
               <motion.div
-                className="feature-card"
+                className={`feature-card ${feature.className}`}
                 key={feature.title}
                 initial={{
                   opacity: 0,
@@ -113,98 +114,89 @@ function Features() {
                 }}
                 viewport={{
                   once: true,
-                  margin: "-60px",
+                  amount: 0.2,
                 }}
                 transition={{
-                  duration: 0.5,
+                  duration: 0.55,
                   delay: index * 0.08,
                 }}
                 whileHover={{
                   y: -8,
                 }}
               >
+                {/* Top */}
+                <div className="feature-top">
 
-                {/* Number */}
-
-                <div className="feature-number">
-                  0{index + 1}
-                </div>
-
-
-                {/* Icon */}
-
-                <div className="feature-icon">
-
-                  <Icon size={25} />
-
-                </div>
-
-
-                {/* Content */}
-
-                <div className="feature-content">
+                  <div className="feature-icon">
+                    <Icon size={25} strokeWidth={2} />
+                  </div>
 
                   <span className="feature-tag">
                     {feature.tag}
                   </span>
 
-                  <h3>
-                    {feature.title}
-                  </h3>
+                </div>
 
-                  <p>
-                    {feature.description}
-                  </p>
+                {/* Content */}
+                <div className="feature-content">
+
+                  <h3>{feature.title}</h3>
+
+                  <p>{feature.description}</p>
 
                 </div>
 
+                {/* Bottom */}
+                <div className="feature-bottom">
 
-                {/* Arrow */}
+                  <span>Explore feature</span>
 
-                <div className="feature-arrow">
-
-                  <ArrowUpRight size={20} />
+                  <div className="feature-arrow">
+                    <ArrowUpRight size={17} />
+                  </div>
 
                 </div>
 
+                {/* Decorative glow */}
+                <div className="feature-glow"></div>
               </motion.div>
             );
           })}
 
         </div>
 
-
         {/* ================= BOTTOM CTA ================= */}
 
         <motion.div
-          className="features-bottom"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className="features-cta"
+          initial={{ opacity: 0, scale: 0.97 }}
+          whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
-
-          <div>
-
-            <strong>
-              One AI. Many possibilities.
-            </strong>
-
-            <span>
-              Your complete intelligent student companion.
-            </span>
-
+          <div className="cta-icon">
+            <BrainCircuit size={25} />
           </div>
 
-          <a href="#how-it-works">
-            See How It Works
-            <ArrowUpRight size={17} />
-          </a>
+          <div className="cta-text">
+            <h3>Your smarter learning journey starts here.</h3>
+            <p>
+              Let EduNova AI become your personal study companion.
+            </p>
+          </div>
 
+          <motion.a
+            href="/register"
+            className="cta-button"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+          >
+            Get Started
+            <ArrowUpRight size={17} />
+          </motion.a>
         </motion.div>
 
       </div>
-
     </section>
   );
 }

@@ -1,95 +1,23 @@
 .statistics {
   position: relative;
+  z-index: 5;
 
-  width: 100%;
+  padding: 0 6% 75px;
 
-  padding: 90px 0;
-
-  background: #ffffff;
-
-  overflow: hidden;
+  background: #f8fbff;
 }
 
 .statistics-container {
-  width: min(1200px, 92%);
+  max-width: 1200px;
 
-  margin: 0 auto;
-}
+  margin: auto;
 
-
-/* =========================
-   HEADING
-========================= */
-
-.statistics-heading {
-  text-align: center;
-
-  max-width: 700px;
-
-  margin: 0 auto 50px;
-}
-
-.statistics-title {
-  width: fit-content;
-
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  margin: 0 auto 15px;
-
-  padding: 8px 14px;
-
-  border-radius: 50px;
-
-  background: #eef2ff;
-
-  color: #6366f1;
-
-  font-size: 12px;
-
-  font-weight: 600;
-}
-
-.statistics-heading h2 {
-  margin: 0;
-
-  font-size: clamp(30px, 4vw, 45px);
-
-  line-height: 1.2;
-
-  letter-spacing: -1.5px;
-
-  color: #172033;
-}
-
-.statistics-heading h2 span {
-  color: #6366f1;
-}
-
-.statistics-heading p {
-  margin-top: 15px;
-
-  color: #718096;
-
-  font-size: 15px;
-
-  line-height: 1.7;
-}
-
-
-/* =========================
-   GRID
-========================= */
-
-.statistics-grid {
   display: grid;
 
   grid-template-columns: repeat(4, 1fr);
 
   gap: 18px;
 }
-
 
 /* =========================
    CARD
@@ -99,21 +27,24 @@
   position: relative;
 
   display: flex;
-
   align-items: center;
 
   gap: 15px;
 
-  padding: 25px 20px;
+  padding: 23px 20px;
 
-  border-radius: 20px;
+  min-height: 105px;
 
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.9);
 
-  border: 1px solid #edf0f5;
+  border: 1px solid #e5edf4;
+
+  border-radius: 18px;
 
   box-shadow:
-    0 10px 35px rgba(15, 23, 42, 0.05);
+    0 8px 30px rgba(15, 23, 42, 0.045);
+
+  cursor: default;
 
   transition:
     box-shadow 0.3s ease,
@@ -121,12 +52,11 @@
 }
 
 .stat-card:hover {
-  border-color: #d9ddff;
+  border-color: rgba(14, 165, 233, 0.2);
 
   box-shadow:
-    0 20px 45px rgba(99, 102, 241, 0.12);
+    0 15px 35px rgba(14, 165, 233, 0.09);
 }
-
 
 /* =========================
    ICON
@@ -135,105 +65,146 @@
 .stat-icon {
   flex-shrink: 0;
 
-  width: 52px;
-  height: 52px;
+  width: 51px;
+  height: 51px;
 
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   border-radius: 15px;
 
+  color: #0891b2;
+
   background:
     linear-gradient(
       135deg,
-      #eef2ff,
-      #f5f3ff
+      #ecfeff,
+      #e0f2fe
     );
 
-  color: #6366f1;
+  border: 1px solid #d9f3f7;
 }
 
+.stat-card:nth-child(2) .stat-icon {
+  color: #2563eb;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eff6ff,
+      #e0f2fe
+    );
+}
+
+.stat-card:nth-child(3) .stat-icon {
+  color: #059669;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ecfdf5,
+      #dffaf0
+    );
+}
+
+.stat-card:nth-child(4) .stat-icon {
+  color: #7c3aed;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f5f3ff,
+      #ede9fe
+    );
+}
 
 /* =========================
    CONTENT
 ========================= */
 
+.stat-content {
+  min-width: 0;
+}
+
 .stat-content h3 {
   margin: 0;
 
-  font-size: 27px;
+  color: #172554;
+
+  font-size: 25px;
 
   line-height: 1;
 
   font-weight: 800;
 
-  color: #172033;
+  letter-spacing: -0.5px;
 }
 
-.stat-content h4 {
-  margin: 7px 0 0;
+.stat-label {
+  margin: 5px 0 2px;
+
+  color: #334155;
 
   font-size: 13px;
 
-  font-weight: 600;
-
-  color: #475569;
+  font-weight: 700;
 }
 
-.stat-content p {
-  margin: 4px 0 0;
-
-  font-size: 10px;
+.stat-content span {
+  display: block;
 
   color: #94a3b8;
-}
 
+  font-size: 9.5px;
+
+  line-height: 1.4;
+}
 
 /* =========================
    TABLET
 ========================= */
 
 @media (max-width: 1000px) {
-
-  .statistics-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .statistics {
+    padding-left: 4%;
+    padding-right: 4%;
   }
 
+  .statistics-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-
 
 /* =========================
    MOBILE
 ========================= */
 
-@media (max-width: 600px) {
-
+@media (max-width: 550px) {
   .statistics {
-    padding: 65px 0;
+    padding: 0 18px 55px;
   }
 
-  .statistics-heading {
-    margin-bottom: 35px;
-  }
-
-  .statistics-heading h2 {
-    font-size: 31px;
-  }
-
-  .statistics-heading p {
-    font-size: 13px;
-  }
-
-  .statistics-grid {
+  .statistics-container {
     grid-template-columns: 1fr;
 
     gap: 12px;
   }
 
   .stat-card {
-    padding: 20px;
+    padding: 18px;
+
+    min-height: 92px;
   }
 
+  .stat-icon {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 13px;
+  }
+
+  .stat-content h3 {
+    font-size: 23px;
+  }
 }

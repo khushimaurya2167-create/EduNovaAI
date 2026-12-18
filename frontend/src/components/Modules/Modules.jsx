@@ -1,185 +1,159 @@
-import "./Modules.css";
 import { motion } from "framer-motion";
 import {
-  GraduationCap,
-  ClipboardCheck,
+  Bot,
   CalendarDays,
-  Briefcase,
-  MessageSquareText,
-  LineChart,
-  ArrowUpRight,
+  FileSearch,
+  GraduationCap,
+  BarChart3,
+  MessageCircleQuestion,
+  ArrowRight,
   Sparkles,
 } from "lucide-react";
+import { Link } from "react-router-dom";
+import "./Modules.css";
 
 const modules = [
   {
-    icon: GraduationCap,
-    number: "01",
-    title: "Smart Learning",
+    icon: Bot,
+    title: "AI Assistant",
     description:
-      "Learn complex academic concepts through simple explanations, examples and interactive AI assistance.",
-    features: ["Concept Explanation", "AI Notes", "Document Analysis"],
-  },
-  {
-    icon: ClipboardCheck,
-    number: "02",
-    title: "Exam Preparation",
-    description:
-      "Prepare for examinations with personalized revision, important questions, quizzes and practice tests.",
-    features: ["Mock Tests", "Important Questions", "Revision"],
+      "Ask questions, clear doubts and learn concepts with your personal AI study companion.",
+    tag: "24/7 Support",
+    link: "/chat",
   },
   {
     icon: CalendarDays,
-    number: "03",
     title: "Study Planner",
     description:
-      "Build a personalized study routine that adapts to your subjects, deadlines and learning goals.",
-    features: ["Daily Schedule", "Goal Tracking", "Smart Reminders"],
+      "Create smart study schedules based on your subjects, goals, exams and available time.",
+    tag: "Smart Planning",
+    link: "/study-planner",
   },
   {
-    icon: Briefcase,
-    number: "04",
-    title: "Placement Preparation",
+    icon: FileSearch,
+    title: "Document Analysis",
     description:
-      "Get ready for your career with aptitude practice, interview preparation and resume improvement.",
-    features: ["Aptitude", "Mock Interview", "Resume Guidance"],
+      "Upload PDFs, notes and study material to get summaries, explanations and important topics.",
+    tag: "AI Powered",
+    link: "/chat",
   },
   {
-    icon: MessageSquareText,
-    number: "05",
-    title: "AI Companion",
+    icon: GraduationCap,
+    title: "Exam Preparation",
     description:
-      "Interact with your AI student companion through natural conversations for instant academic support.",
-    features: ["AI Chat", "Voice Interaction", "24×7 Support"],
+      "Practice mock tests, important questions and exam-focused topics to improve your preparation.",
+    tag: "Exam Ready",
+    link: "/exam-prep",
   },
   {
-    icon: LineChart,
-    number: "06",
+    icon: BarChart3,
     title: "Progress Tracking",
     description:
-      "Understand your learning journey through progress insights, performance reports and personalized feedback.",
-    features: ["Performance", "Focus Report", "Growth Insights"],
+      "Monitor your study time, scores, completed goals and overall learning performance.",
+    tag: "Track Growth",
+    link: "/progress",
+  },
+  {
+    icon: MessageCircleQuestion,
+    title: "Doubt Solver",
+    description:
+      "Get simple step-by-step explanations for difficult academic concepts and questions.",
+    tag: "Instant Help",
+    link: "/chat",
   },
 ];
 
 function Modules() {
   return (
-   <section id="modules" className="modules">
-
+    <section className="modules-section">
       <div className="modules-container">
 
-        {/* Header */}
+        {/* Section Header */}
         <motion.div
           className="modules-header"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
-
-          <div className="modules-badge">
-            <Sparkles size={16} />
-            <span>One Platform. Multiple Possibilities.</span>
+          <div className="section-badge">
+            <Sparkles size={15} />
+            <span>Powerful AI Modules</span>
           </div>
 
           <h2>
-            Explore Your
-            <span> Learning Modules</span>
+            Everything You Need to
+            <span> Learn Smarter</span>
           </h2>
 
           <p>
-            From academics to career preparation, EduNova AI gives you
-            intelligent tools designed for every stage of your student journey.
+            EduNova AI brings all your learning tools together in one
+            intelligent student platform.
           </p>
-
         </motion.div>
-
 
         {/* Modules Grid */}
         <div className="modules-grid">
-
           {modules.map((module, index) => {
-
             const Icon = module.icon;
 
             return (
               <motion.div
                 className="module-card"
-                key={module.number}
-                initial={{
-                  opacity: 0,
-                  y: 35,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                  margin: "-50px",
-                }}
+                key={module.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
                 transition={{
-                  duration: 0.5,
+                  duration: 0.6,
                   delay: index * 0.08,
                 }}
-                whileHover={{
-                  y: -7,
-                }}
               >
-
-                {/* Top */}
                 <div className="module-top">
-
                   <div className="module-icon">
-                    <Icon size={24} />
+                    <Icon size={25} />
                   </div>
 
-                  <span className="module-number">
-                    {module.number}
+                  <span className="module-tag">
+                    {module.tag}
                   </span>
-
                 </div>
 
+                <h3>{module.title}</h3>
 
-                {/* Content */}
-                <div className="module-content">
+                <p>{module.description}</p>
 
-                  <h3>
-                    {module.title}
-                  </h3>
-
-                  <p>
-                    {module.description}
-                  </p>
-
-                </div>
-
-
-                {/* Features */}
-                <div className="module-features">
-
-                  {module.features.map((feature) => (
-                    <span key={feature}>
-                      ✓ {feature}
-                    </span>
-                  ))}
-
-                </div>
-
-
-                {/* Arrow */}
-                <div className="module-arrow">
-                  <ArrowUpRight size={18} />
-                </div>
-
+                <Link to={module.link} className="module-link">
+                  Explore Module
+                  <ArrowRight size={17} />
+                </Link>
               </motion.div>
             );
           })}
-
         </div>
 
-      </div>
+        {/* Bottom CTA */}
+        <motion.div
+          className="modules-cta"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <div>
+            <h3>Ready to transform your learning?</h3>
+            <p>
+              Start your personalized AI-powered learning journey today.
+            </p>
+          </div>
 
+          <Link to="/register" className="modules-cta-btn">
+            Get Started
+            <ArrowRight size={18} />
+          </Link>
+        </motion.div>
+
+      </div>
     </section>
   );
 }

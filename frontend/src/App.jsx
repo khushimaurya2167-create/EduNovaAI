@@ -1,3 +1,4 @@
+
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import Welcome from "./pages/Welcome";
@@ -11,33 +12,37 @@ import Progress from "./pages/Progress";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import AIChat from "./pages/AIChat";
+import { isLoggedIn } from "./services/api";
+
+function ProtectedRoute({ children }) {
+  return isLoggedIn()
+    ? children
+    : <Navigate to="/login" replace />;
+}
 
 function App() {
   return (
     <Routes>
-
-      {/* Starting Page */}
       <Route path="/" element={<Welcome />} />
-
-      {/* Home */}
       <Route path="/home" element={<Home />} />
+      <Route
+        path="/login"
+        element={isLoggedIn() ? <Navigate to="/dashboard" replace /> : <Login />}
+      />
+      <Route
+        path="/register"
+        element={isLoggedIn() ? <Navigate to="/dashboard" replace /> : <Register />}
+      />
 
-      {/* Authentication */}
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+      <Route path="/chat" element={<ProtectedRoute><AIChat /></ProtectedRoute>} />
+      <Route path="/study-planner" element={<ProtectedRoute><StudyPlanner /></ProtectedRoute>} />
+      <Route path="/exam-prep" element={<ProtectedRoute><ExamPrep /></ProtectedRoute>} />
+      <Route path="/progress" element={<ProtectedRoute><Progress /></ProtectedRoute>} />
+      <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+      <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
 
-      {/* Dashboard */}
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/chat" element={<AIChat />} />
-      <Route path="/study-planner" element={<StudyPlanner />} />
-      <Route path="/exam-prep" element={<ExamPrep />} />
-      <Route path="/progress" element={<Progress />} />
-      <Route path="/profile" element={<Profile />} />
-      <Route path="/settings" element={<Settings />} />
-
-      {/* Unknown URL */}
       <Route path="*" element={<Navigate to="/" replace />} />
-
     </Routes>
   );
 }

@@ -33,8 +33,8 @@ function Register() {
       return;
     }
 
-    if (formData.password.length < 6) {
-      setError("Password must contain at least 6 characters.");
+   if (formData.password.length < 8) {
+  setError("Password must contain at least 8 characters.");
       return;
     }
 
@@ -103,7 +103,7 @@ function Register() {
               placeholder="Create a password"
               value={formData.password}
               onChange={handleChange}
-              minLength={6}
+              minLength={8}
               required
             />
           </div>
